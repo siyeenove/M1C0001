@@ -88,6 +88,16 @@ setup_ultrasonic()
 display.show(Image.HAPPY)
 sleep(400)
 
+# Car stop
+setWheelSpeed(leftwheel, backward, 0)
+setWheelSpeed(rightwheel, forward, 0)
+
+# Wait for the button_B of Micro:bit to be pressed 
+# before executing the code
+while True:
+    if button_b.is_pressed():
+        break
+
 # Code in a 'while True:' loop repeats forever
 while True:
     # measuring distance

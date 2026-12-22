@@ -49,6 +49,16 @@ sleep(400)
 radio.config(group=1)
 radio.on()
 
+# Car stop
+setWheelSpeed(leftwheel, backward, 0)
+setWheelSpeed(rightwheel, forward, 0)
+
+# Wait for the button_B of Micro:bit to be pressed 
+# before executing the code
+while True:
+    if button_b.is_pressed():
+        break
+
 # Code in a 'while True:' loop repeats forever
 while True:
     xData = 0

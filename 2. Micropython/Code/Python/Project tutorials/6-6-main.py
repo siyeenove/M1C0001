@@ -39,6 +39,16 @@ def setWheelSpeed(wheel, direction, speed):
             i2cBuf[1] = speed + 101
         i2c.write(i2cAddr, i2cBuf)
 
+# Car stop
+setWheelSpeed(leftwheel, backward, 0)
+setWheelSpeed(rightwheel, forward, 0)
+
+# Wait for the button_B of Micro:bit to be pressed 
+# before executing the code
+while True:
+    if button_b.is_pressed():
+        break
+
 # Code in a 'while True:' loop repeats forever
 while True:
     if display.read_light_level() < 50:
@@ -47,7 +57,7 @@ while True:
         setWheelSpeed(rightwheel, forward, 50)  
     else:
         # Forward
-        setWheelSpeed(leftwheel, forward, 70)
-        setWheelSpeed(rightwheel, forward, 70) 
+        setWheelSpeed(leftwheel, forward, 50)
+        setWheelSpeed(rightwheel, forward, 50) 
      
 

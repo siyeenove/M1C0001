@@ -44,6 +44,17 @@ def setWheelSpeed(wheel, direction, speed):
             i2cBuf[1] = speed + 101
         i2c.write(i2cAddr, i2cBuf)
 
+
+# Car stop
+setWheelSpeed(leftwheel, backward, 0)
+setWheelSpeed(rightwheel, forward, 0)
+
+# Wait for the key B of Micro:bit to be pressed 
+# before executing the code
+while True:
+    if button_b.is_pressed():
+        break
+
 # Code in a 'while True:' loop repeats forever
 while True:
     # Read the battery power level
@@ -52,13 +63,13 @@ while True:
 
     # Set the wheel speed
     if 70 <= batLevel:
-        speed =50
+        speed =40
     elif 60 <= batLevel < 70:
-        speed =65
+        speed =50
     elif 50 <= batLevel < 60:
-        speed =80
+        speed =60
     else:
-        speed =95
+        speed =70
 
     # CW
     setWheelSpeed(leftwheel, backward, speed)

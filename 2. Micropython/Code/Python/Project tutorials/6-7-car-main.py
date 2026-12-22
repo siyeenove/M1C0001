@@ -49,21 +49,25 @@ sleep(400)
 radio.config(group=1)
 radio.on()
 
+# Car stop
+setWheelSpeed(leftwheel, backward, 0)
+setWheelSpeed(rightwheel, forward, 0)
+
 # Code in a 'while True:' loop repeats forever
 while True:
     message = radio.receive()
     if message == '1':
         # Turn left at place
-        setWheelSpeed(leftwheel, backward, 60)
-        setWheelSpeed(rightwheel, forward, 60)  
+        setWheelSpeed(leftwheel, backward, 40)
+        setWheelSpeed(rightwheel, forward, 40)  
     elif message == '2':
         # Turn right at place
-        setWheelSpeed(leftwheel, forward, 60)
-        setWheelSpeed(rightwheel, backward, 60) 
+        setWheelSpeed(leftwheel, forward, 40)
+        setWheelSpeed(rightwheel, backward, 40) 
     elif message == '3':
         # Forward
-        setWheelSpeed(leftwheel, forward, 70)
-        setWheelSpeed(rightwheel, forward, 70) 
+        setWheelSpeed(leftwheel, forward, 50)
+        setWheelSpeed(rightwheel, forward, 50) 
         sleep(200)
      
 
