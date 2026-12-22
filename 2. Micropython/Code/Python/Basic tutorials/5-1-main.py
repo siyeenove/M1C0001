@@ -7,6 +7,7 @@ i2cAddr = 0x2a
 # Type of battery
 aaBattery = bytearray([0x01])
 lithiumBattery = bytearray([0x02])
+aaaBattery = bytearray([0x14])
 
 # Initialize the I2C communication interface
 i2c.init()
@@ -15,7 +16,7 @@ i2c.init()
 # Code in a 'while True:' loop repeats forever
 while True:
     # Read the battery power level
-    i2c.write(i2cAddr, aaBattery, True)
+    i2c.write(i2cAddr, aaaBattery, True)
     batLevel = i2c.read(i2cAddr, 1)
     
     sleep(1000)                  # Delay: 1000 milliseconds

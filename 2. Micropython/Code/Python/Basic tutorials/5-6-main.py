@@ -5,7 +5,7 @@ from microbit import *
 i2cAddr = 0x2a
 
 # Type of battery
-aaBattery = bytearray([0x01])
+aaaBattery = bytearray([0x14])
 
 # For wheel
 leftwheel  = 0
@@ -58,7 +58,7 @@ while True:
 # Code in a 'while True:' loop repeats forever
 while True:
     # Read the battery power level
-    i2c.write(i2cAddr, aaBattery, True)
+    i2c.write(i2cAddr, aaaBattery, True)
     batLevel = i2c.read(i2cAddr, 1)[0]
 
     # Set the wheel speed
